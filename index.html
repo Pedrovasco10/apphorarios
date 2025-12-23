@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Sistema para organizar horários da academia - Professores Pedro e Fabricio">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Horários Academia">
+    <title>Sistema de Horários - Academia</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+    <link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏋️ Sistema de Horários da Academia</h1>
+            <p class="subtitle">Horário de funcionamento: 5:30h às 21:00h</p>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="form-section">
+                    <h2>Adicionar Cliente</h2>
+                    <form id="clientForm">
+                        <div class="form-group">
+                            <label for="clientName">Nome do Cliente:</label>
+                            <input type="text" id="clientName" placeholder="Digite o nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientTime">Horário:</label>
+                            <div id="timeSelector" class="time-selector">
+                                <div class="time-buttons-grid" id="timeButtonsGrid">
+                                    <!-- Os botões serão gerados dinamicamente -->
+                                </div>
+                            </div>
+                            <input type="hidden" id="clientTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientDate">Data:</label>
+                            <input type="date" id="clientDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientInstructor">Instrutor:</label>
+                            <select id="clientInstructor" required>
+                                <option value="">Selecione...</option>
+                                <option value="voce">Professor Pedro</option>
+                                <option value="parceiro">Professor Fabricio</option>
+                            </select>
+                            <small id="instructorInfo" class="instructor-info" style="color: #667eea; font-size: 0.85em; margin-top: 5px; display: none;"></small>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Adicionar Cliente</button>
+                    </form>
+                </div>
+
+                <div class="stats-section">
+                    <h2>Estatísticas do Dia</h2>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Total de Clientes:</span>
+                            <span class="stat-value" id="totalClients">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Professor Pedro:</span>
+                            <span class="stat-value" id="yourClients">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Professor Fabricio:</span>
+                            <span class="stat-value" id="partnerClients">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h2>Filtros</h2>
+                    <div class="filter-group">
+                        <label>
+                            <input type="checkbox" id="filterYou" checked>
+                            Mostrar clientes do Professor Pedro
+                        </label>
+                        <label>
+                            <input type="checkbox" id="filterPartner" checked>
+                            Mostrar clientes do Professor Fabricio
+                        </label>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filterDate">Data:</label>
+                        <input type="date" id="filterDate">
+                        <button class="btn btn-secondary" id="todayBtn">Hoje</button>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="schedule-section">
+                <div class="schedule-header">
+                    <h2>Agenda do Dia</h2>
+                    <button class="btn btn-danger" id="clearDayBtn">Limpar Dia</button>
+                </div>
+                <div id="scheduleGrid" class="schedule-grid"></div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
